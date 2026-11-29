@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Sense AI design tokens — colours from the Figma "Final hi-fi" frame.
+ * Type follows a hand-picked scale (Refactoring UI): an 18px body, a few
+ * deliberate steps above it, tight leading on large text and relaxed leading
+ * on running text.
+ */
+@theme {
+  /* Colour palette */
+  --color-cream: #fff7e6; /* page canvas */
+  --color-cream-light: #fffcf5; /* script box */
+  --color-cream-dark: #fff1d4; /* footer text */
+  --color-navy: #001c88; /* primary text */
+  --color-navy-deep: #002b88; /* footer background */
+  --color-cobalt: #0035a7; /* report card, footer pattern */
+  --color-orange: #fa7300; /* hero title, primary CTA */
+  --color-tangerine: #fb8723; /* node paths */
+  --color-sky: #1595e2; /* "card for every call" */
+  --color-plum: #2f0778; /* "every session, raw", founder names */
+  --color-butter: #ffdb92; /* founder name tags */
+  --color-mint: #c5e5c5; /* approved badge */
+  --color-forest: #00855a; /* approved badge text */
+
+  /* Type scale: 13 · 16 · 18 · 20–24 · 20–30 · 24–36 · 36–64 */
+  --text-display: clamp(2.25rem, 1.5rem + 2.6vw, 4rem); /* section + hero headings */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.01em;
+  --text-name: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); /* founder name tags */
+  --text-name--line-height: 1.2;
+  --text-title: clamp(1.25rem, 1rem + 0.9vw, 1.875rem); /* FAQ questions */
+  --text-title--line-height: 1.25;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem); /* intro paragraphs */
+  --text-lead--line-height: 1.5;
+  --text-body: 1.125rem; /* 18px body */
+  --text-body--line-height: 1.6;
+  --text-list: 1rem;
+  --text-list--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.2;
+
+  /* Layout spacing */
+  --spacing-gutter: clamp(1.5rem, 8.68vw, 9.375rem); /* page margin (150 at 1728) */
+  --spacing-nav-x: clamp(1.25rem, 2.778vw, 3rem);
+  --spacing-section: clamp(5rem, 8vw, 9rem); /* between sections */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sfizia), Georgia, serif;
+  --font-body: var(--font-lato), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cream);
+  scroll-behavior: smooth;
+  /* Keep anchored sections clear of the sticky nav. */
+  scroll-padding-top: 5.5rem;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
