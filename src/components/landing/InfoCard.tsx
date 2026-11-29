@@ -65,15 +65,34 @@ function textBoxStyle(box: TextBox): CSSProperties {
   };
 }
 
+/**
+ * Card states, driven by <TrailCanvas> through `data-state`:
+ *  • ahead (still below the fold): faded, lower and tilted further than designed;
+ *  • reached (no state): settles into its designed spot and tilt — fully readable;
+ *  • hover: straightens out (--tilt-k: 0) and lifts above its neighbours.
+ * The tilt layer scales its rotation by --tilt-k. Without JS a card is "reached".
+ */
+const cardMotion = [
+  "[--tilt-k:1]",
+  "[transition:opacity_700ms_cubic-bezier(0.22,1,0.36,1),translate_700ms_cubic-bezier(0.22,1,0.36,1),scale_300ms_cubic-bezier(0.22,1,0.36,1)]",
+  "data-[state=ahead]:translate-y-12 data-[state=ahead]:opacity-25 data-[state=ahead]:[--tilt-k:1.8]",
+  "hover:z-30 hover:scale-[1.03] hover:[--tilt-k:0]",
+  "motion-reduce:transition-none",
+].join(" ");
+
 /** Coloured card on a torn paper backing with a paperclip — the "what comes back" deliverables. */
 export function InfoCard({ title, body, tone, layout, bodyClassName, rotate, className = "", style }: InfoCardProps) {
   return (
     <article
       data-animate="info-card"
       style={style}
-      className={`@container relative aspect-[447.08/316.12] [--u:calc(100cqw/447.08)] ${className}`}
+      className={`@container relative aspect-[447.08/316.12] [--u:calc(100cqw/447.08)] ${cardMotion} ${className}`}
     >
-      <div data-animate="info-card-tilt" className="absolute inset-0" style={{ transform: `rotate(${rotate}deg)` }}>
+      <div
+        data-animate="info-card-tilt"
+        className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        style={{ transform: `rotate(calc(var(--tilt-k, 1) * ${rotate}deg))` }}
+      >
         {/* Torn paper backing */}
         <div
           data-animate="info-card-paper"

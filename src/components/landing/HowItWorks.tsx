@@ -1,4 +1,4 @@
-import { SlackThread } from "./SlackThread";
+import { HowItWorksStory } from "./HowItWorksStory";
 
 export function HowItWorks() {
   return (
@@ -18,16 +18,8 @@ export function HowItWorks() {
         call, and the results come back to your thread.
       </p>
 
-      <div className="mt-12 md:mt-16">
-        <SlackThread />
-      </div>
-
-      <div
-        data-animate="step"
-        className="mx-auto mt-16 flex max-w-[30rem] items-center gap-4 text-left text-body md:mt-24"
-      >
-        <span className="font-display text-display font-bold">01</span>
-        <p className="leading-normal">Ask Sense AI what to test, who should test it and what you need to decide.</p>
+      <div className="mt-6 md:mt-10">
+        <HowItWorksStory />
       </div>
     </section>
   );

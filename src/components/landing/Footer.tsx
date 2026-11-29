@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { Bunny, SCENE, type BunnyProps } from "./Bunny";
+import { BunnyRun, SCENE, type BunnyFrame } from "./Bunny";
 
-/** Bunny boxes in Figma px, relative to the footer dot pattern's top-left. */
-const bunnies: BunnyProps[] = [
+/** Bunny boxes in Figma px, relative to the footer dot pattern's top-left: the frames of one hop, in order. */
+const bunnies: BunnyFrame[] = [
   { index: 1, x: 126.3, y: 337.1, w: 89.9, h: 94.09 },
   { index: 2, x: 227, y: 337.1, w: 94.09, h: 94.09 },
   { index: 3, x: 331.8, y: 345.4, w: 94.09, h: 89.9 },
@@ -74,9 +74,7 @@ export function Footer() {
             unoptimized
             className="absolute inset-0 size-full"
           />
-          {bunnies.map((bunny) => (
-            <Bunny key={bunny.index} {...bunny} />
-          ))}
+          <BunnyRun cycle={bunnies} />
         </div>
       </div>
     </footer>

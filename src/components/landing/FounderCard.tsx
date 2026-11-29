@@ -69,7 +69,7 @@ export function FounderCard({ name, photo, tagRotate, tagOffset = 0, decorations
           alt={`Portrait of ${name}`}
           fill
           sizes="(min-width: 1024px) 18vw, 72vw"
-          className="relative z-10 object-cover"
+          className="relative z-10 object-cover transition-[rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-2 motion-reduce:transition-none"
         />
 
         <figcaption

@@ -1,3 +1,12 @@
+import collage1 from "@/public/images/hero/collage-1.png";
+import collage2 from "@/public/images/hero/collage-2.png";
+import collage3 from "@/public/images/hero/collage-3.png";
+import collage4 from "@/public/images/hero/collage-4.png";
+import collage5 from "@/public/images/hero/collage-5.png";
+import collage6 from "@/public/images/hero/collage-6.png";
+import collage7 from "@/public/images/hero/collage-7.png";
+import collage8 from "@/public/images/hero/collage-8.png";
+import { HeroCanvas } from "./HeroCanvas";
 import { OverlapImage, type OverlapImageProps } from "./OverlapImage";
 
 /** Hero canvas in Figma: from the bottom of the nav (y=125) to the last collage (y≈1100). The sticky nav sits above it. */
@@ -6,25 +15,22 @@ const HERO_CANVAS_HEIGHT = 975;
 type Collage = Omit<OverlapImageProps, "canvasHeight">;
 
 const collages: Collage[] = [
-  { src: "/images/hero/collage-1.png", width: 300, height: 342, desktop: { x: 54, y: 96, w: 299 }, mobile: { x: "-6%", w: "30%", top: "1rem" } },
-  { src: "/images/hero/collage-2.png", width: 201, height: 171, desktop: { x: 518, y: 128, w: 201 }, mobile: { x: "27%", w: "22%", top: "3.5rem" } },
-  { src: "/images/hero/collage-3.png", width: 299, height: 263, desktop: { x: 901, y: 27, w: 299 }, mobile: { x: "50%", w: "28%", top: "0.25rem" } },
-  { src: "/images/hero/collage-4.png", width: 344, height: 345, desktop: { x: 1303, y: 64, w: 344 }, mobile: { x: "77%", w: "30%", top: "2.5rem" } },
-  { src: "/images/hero/collage-5.png", width: 225, height: 265, desktop: { x: 144, y: 558, w: 225 }, mobile: { x: "1%", w: "24%", bottom: "3rem" } },
-  { src: "/images/hero/collage-6.png", width: 329, height: 329, desktop: { x: 483, y: 637, w: 329 }, mobile: { x: "24%", w: "32%", bottom: "0.5rem" } },
-  { src: "/images/hero/collage-7.png", width: 274, height: 324, desktop: { x: 1061, y: 604, w: 274 }, mobile: { x: "56%", w: "25%", bottom: "2rem" } },
-  { src: "/images/hero/collage-8.png", width: 244, height: 278, desktop: { x: 1440, y: 499, w: 243 }, mobile: { x: "80%", w: "24%", bottom: "5.5rem" } },
+  { src: collage1, desktop: { x: 54, y: 96, w: 299 }, mobile: { x: "-6%", w: "30%", top: "1rem" } },
+  { src: collage2, desktop: { x: 518, y: 128, w: 201 }, mobile: { x: "27%", w: "22%", top: "3.5rem" } },
+  { src: collage3, desktop: { x: 901, y: 27, w: 299 }, mobile: { x: "50%", w: "28%", top: "0.25rem" } },
+  { src: collage4, desktop: { x: 1303, y: 64, w: 344 }, mobile: { x: "77%", w: "30%", top: "2.5rem" } },
+  { src: collage5, desktop: { x: 144, y: 558, w: 225 }, mobile: { x: "1%", w: "24%", bottom: "3rem" } },
+  { src: collage6, desktop: { x: 483, y: 637, w: 329 }, mobile: { x: "24%", w: "32%", bottom: "0.5rem" } },
+  { src: collage7, desktop: { x: 1061, y: 604, w: 274 }, mobile: { x: "56%", w: "25%", bottom: "2rem" } },
+  { src: collage8, desktop: { x: 1440, y: 499, w: 243 }, mobile: { x: "80%", w: "24%", bottom: "5.5rem" } },
 ];
 
 export function Hero() {
   return (
     <section id="top" data-animate="hero" className="relative mx-auto w-full max-w-[1728px]">
-      <div
-        data-animate="hero-canvas"
-        className="relative overflow-hidden pt-[12.5rem] pb-[14rem] lg:aspect-[1728/975] lg:overflow-visible lg:p-0"
-      >
+      <HeroCanvas className="relative overflow-hidden pt-[12.5rem] pb-[14rem] lg:aspect-[1728/975] lg:overflow-visible lg:p-0">
         {collages.map((collage, i) => (
-          <OverlapImage key={collage.src} {...collage} canvasHeight={HERO_CANVAS_HEIGHT} priority={i < 4} />
+          <OverlapImage key={collage.src.src} {...collage} canvasHeight={HERO_CANVAS_HEIGHT} eager={i < 4} />
         ))}
 
         <div
@@ -55,7 +61,7 @@ export function Hero() {
             </span>
           </a>
         </div>
-      </div>
+      </HeroCanvas>
     </section>
   );
 }
